@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand - Global B2B Marketplace</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; color: #333; background: #f4f4f4; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+img { display: block; }
+
+/* ===== PAGE SYSTEM ===== */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ===== TOP BAR ===== */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 4px 0;
+  font-size: 11px;
+  color: #666;
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.topbar-left { display: flex; gap: 12px; align-items: center; }
+.topbar-left span { color: #0066cc; cursor: pointer; }
+.topbar-left span:hover { text-decoration: underline; }
+.topbar-right { display: flex; gap: 12px; align-items: center; }
+
+/* ===== HEADER ===== */
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 8px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0066cc;
+  cursor: pointer;
+  white-space: nowrap;
+  background: #0066cc;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+.search-wrap {
+  flex: 1;
+  display: flex;
+  border: 1px solid #03153aa4;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.search-wrap input {
+  flex: 1;
+  border: none;
+  padding: 7px 10px;
+  font-size: 12px;
+  outline: none;
+}
+.search-wrap .search-cat {
+  border: none;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  padding: 0 8px;
+  font-size: 11px;
+  color: #666;
+  background: #fafafa;
+  outline: none;
+  cursor: pointer;
+}
+.search-wrap button {
+  background: #2561e4;
+  color: #fff;
+  border: none;
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.header-actions { display: flex; gap: 16px; align-items: center; }
+.haction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  color: #555;
+  cursor: pointer;
+  gap: 2px;
+  white-space: nowrap;
+}
+.haction svg { width: 18px; height: 18px; }
+.haction:hover { color: #0066cc; }
+.cart-wrap { position: relative; }
+.cart-count {
+  position: absolute;
+  top: -4px; right: -6px;
+  background: #ff6600;
+  color: #fff;
+  font-size: 9px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== NAV BAR ===== */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+}
+.nlink {
+  padding: 7px 10px;
+  font-size: 11px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.nlink:hover { color: #0066cc; background: #f0f7ff; }
+.nlink.active { color: #0066cc; border-bottom-color: #0066cc; }
+.nlink.red { color: #e00; }
+.navbar-right { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #666; }
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb {
+  max-width: 1200px;
+  margin: 6px auto;
+  padding: 0 12px;
+  font-size: 11px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.breadcrumb .bc { color: #0066cc; cursor: pointer; }
+.breadcrumb .bc:hover { text-decoration: underline; }
+
+/* ===== HOMEPAGE ===== */
+/* Hero Section */
+.home-hero {
+  max-width: 1200px;
+  margin: 8px auto;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 180px 1fr 200px;
+  gap: 0;
+  min-height: 240px;
+background-image: url("assets/assets/image/backgrounds/Banner-board-800x420\ 2.png");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}
+/* Left sidebar */
+.cat-sidebar {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+  overflow: hidden;
+}
+.cat-sidebar-item {
+  padding: 7px 12px;
+  font-size: 11px;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cat-sidebar-item:hover { background: #f0f7ff; color: #0066cc; }
+.cat-sidebar-item .arrow { color: #999; font-size: 10px; }
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(120deg, #1a5fb4 0%, #2980d9 50%, #5dade2 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  min-height: 240px;
+}
+.hero-content { color: #fff; z-index: 2; }
+.hero-tag {
+  font-size: 10px;
+  background: rgba(255,255,255,.2);
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.hero-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.btn-shopnow {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+}
+.hero-img-abs {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 240px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+/* Decorative headphones image placeholder */
+.hero-img-mock {
+  position: absolute;
+  right: 20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 100px;
+  opacity: 0.3;
+}
+
+/* Right hero panels */
+.hero-panels { display: flex; flex-direction: column; }
+.hero-panel {
+  flex: 1;
+  padding: 12px 14px;
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+}
+.hero-panel:nth-child(1) { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+.hero-panel:nth-child(2) { background: linear-gradient(135deg, #e67e22, #f39c12); }
+.hero-panel h4 { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.hero-panel p { font-size: 10px; opacity: .85; }
+
+/* ===== CATEGORY SECTIONS ===== */
+.home-wrap { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
+.home-section { margin-bottom: 10px; }
+
+.sec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.sec-title { font-size: 13px; font-weight: 700; color: #222; }
+.sec-more { font-size: 11px; color: #0066cc; cursor: pointer; }
+.sec-more:hover { text-decoration: underline; }
+
+/* Category box grid */
+.cat-box {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e0e0e0;
+  gap: 1px;
+}
+.cat-box-left {
+  background: #fff8f0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cat-box-left h3 { font-size: 13px; font-weight: 700; color: #e65c00; margin-bottom: 6px; line-height: 1.3; }
+.cat-box-left p { font-size: 10px; color: #888; margin-bottom: 10px; }
+.cat-box-left img { width: 100%; height: 70px; object-fit: cover; border-radius: 3px; }
+.btn-explore {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.cat-box-items {
+  background: #e0e0e0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+}
+.cat-item {
+  background: #fff;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: .15s;
+}
+.cat-item:hover { background: #f0f7ff; }
+.cat-item-img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid #eee;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  overflow: hidden;
+}
+.cat-item-name { font-size: 10px; color: #333; text-align: center; line-height: 1.3; }
+.cat-item-price { font-size: 10px; color: #ff6600; }
+
+/* ===== RFQ BANNER ===== */
+.rfq-section { margin-bottom: 10px; }
+.rfq-box {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  min-height: 110px;
+}
+.rfq-left {
+  background: linear-gradient(135deg, #1a5fb4, #2980d9);
+  padding: 16px 20px;
+  color: #fff;
+}
+.rfq-left h3 { font-size: 14px; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
+.rfq-left p { font-size: 10px; opacity: .85; }
+.rfq-right {
+  background: #fff;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rfq-row { display: flex; gap: 6px; align-items: center; }
+.rfq-right input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 11px;
+  outline: none;
+}
+.rfq-right select {
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 11px;
+  outline: none;
+  background: #fafafa;
+}
+.btn-send {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+/* ===== RECOMMENDED ITEMS ===== */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.prod-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .15s;
+}
+.prod-card:hover { border-color: #0066cc; box-shadow: 0 2px 8px rgba(0,102,204,.12); }
+.prod-card-img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  overflow: hidden;
+}
+.prod-card-body { padding: 7px 8px; }
+.prod-card-name { font-size: 11px; color: #333; margin-bottom: 3px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prod-card-price { font-size: 12px; color: #ff6600; font-weight: 700; margin-bottom: 2px; }
+.prod-card-moq { font-size: 10px; color: #999; }
+
+/* ===== EXTRA SERVICES ===== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.service-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.service-card-img {
+  width: 100%;
+  height: 70px;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+}
+.service-card-body { padding: 6px 8px; }
+.service-card-body h4 { font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+.service-card-body p { font-size: 10px; color: #888; }
+
+/* ===== SUPPLIERS BY REGION ===== */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding: 8px 0;
+}
+.region-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #333;
+  cursor: pointer;
+}
+.region-item:hover { color: #0066cc; }
+
+/* ===== NEWSLETTER ===== */
+.newsletter-box {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #fff;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.newsletter-box p { font-size: 11px; color: #666; margin-bottom: 8px; }
+.newsletter-form {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  max-width: 360px;
+  margin: 0 auto;
+}
+.newsletter-form input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 7px 10px;
+  font-size: 11px;
+  outline: none;
+}
+.btn-subscribe {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #fff;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 16px;
+}
+.footer-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 12px;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+.footer-brand {}
+.footer-logo { font-size: 16px; font-weight: 700; background: #0066cc; color: #fff; padding: 3px 8px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.footer-brand p { font-size: 10px; color: #888; line-height: 1.6; margin-bottom: 10px; }
+.app-btns { display: flex; gap: 6px; }
+.app-btn {
+  background: #222;
+  color: #fff;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.footer-col h5 { font-size: 11px; font-weight: 700; margin-bottom: 8px; color: #222; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 5px; }
+.footer-col ul li a { font-size: 10px; color: #888; }
+.footer-col ul li a:hover { color: #0066cc; }
+.footer-bottom {
+  border-top: 1px solid #eee;
+  padding: 10px 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: #999;
+}
+.footer-socials { display: flex; gap: 8px; }
+.footer-socials a { font-size: 10px; color: #888; }
+.footer-socials a:hover { color: #0066cc; }
+
+/* ===== LISTING PAGE ===== */
+.listing-layout {
+  max-width: 1200px;
+  margin: 8px auto;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+/* Filter Panel */
+.filter-panel {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 12px;
+}
+.filter-section { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f0; }
+.filter-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.filter-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.filter-section-title span { font-weight: 400; color: #0066cc; cursor: pointer; font-size: 10px; }
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: #444;
+  cursor: pointer;
+}
+.filter-check input[type=checkbox] { accent-color: #0066cc; cursor: pointer; }
+.price-inputs { display: flex; gap: 4px; align-items: center; margin-top: 4px; }
+.price-inputs input {
+  width: 70px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-size: 11px;
+  outline: none;
+}
+.price-inputs span { color: #999; font-size: 11px; }
+.price-inputs button {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* Listing Main */
+.listing-main {}
+.listing-toolbar {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.listing-toolbar .result-count { font-size: 11px; color: #666; }
+.listing-toolbar .result-count strong { color: #222; }
+.toolbar-sort {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #666;
+}
+.toolbar-sort select {
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 11px;
+  outline: none;
+}
+.toolbar-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.view-btns { display: flex; gap: 3px; }
+.vbtn {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  color: #666;
+}
+.vbtn.active { background: #0066cc; color: #fff; border-color: #0066cc; }
+
+/* List Item */
+.list-item {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: 160px 1fr 160px;
+  gap: 0;
+  margin-bottom: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .15s;
+}
+.list-item:hover { border-color: #0066cc; box-shadow: 0 2px 8px rgba(0,102,204,.1); }
+.list-item-img {
+  width: 160px;
+  height: 140px;
+  object-fit: cover;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  overflow: hidden;
+}
+.list-item-info { padding: 12px; }
+.list-item-info h3 { font-size: 13px; font-weight: 500; color: #222; margin-bottom: 5px; line-height: 1.4; }
+.list-item-price { font-size: 15px; font-weight: 700; color: #ff6600; margin-bottom: 4px; }
+.list-item-price span { font-size: 11px; font-weight: 400; color: #999; }
+.list-item-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.meta-pill {
+  background: #f5f5f5;
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-size: 10px;
+  color: #555;
+}
+.meta-verified { background: #e8f5e9; color: #2e7d32; }
+.meta-star { color: #f5a623; font-size: 11px; }
+.list-item-desc { font-size: 11px; color: #888; line-height: 1.5; margin-bottom: 6px; }
+.list-item-supplier { font-size: 10px; color: #999; }
+.list-item-actions {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  border-left: 1px solid #f0f0f0;
+}
+.supplier-stats { text-align: right; font-size: 10px; color: #999; margin-bottom: 4px; }
+.supplier-stats strong { display: block; font-size: 12px; color: #0066cc; }
+.btn-contact {
+  border: 1px solid #0066cc;
+  color: #0066cc;
+  background: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  width: 100%;
+}
+.btn-contact:hover { background: #f0f7ff; }
+.btn-addcart {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 500;
+}
+.btn-addcart:hover { background: #0052a3; }
+.newsletter-strip {
+  background: #f0f7ff;
+  border: 1px solid #c8dcf5;
+  border-radius: 4px;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 11px;
+  color: #0066cc;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.newsletter-strip button {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 3px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin: 12px 0;
+}
+.pg-btn {
+  width: 28px; height: 28px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #333;
+}
+.pg-btn.active { background: #0066cc; color: #fff; border-color: #0066cc; }
+.pg-btn:hover:not(.active) { background: #f0f7ff; }
+
+/* ===== GRID VIEW ===== */
+.prod-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.grid-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .15s;
+  position: relative;
+}
+.grid-card:hover { border-color: #0066cc; box-shadow: 0 2px 8px rgba(0,102,204,.1); }
+.grid-card-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  overflow: hidden;
+}
+.grid-card-body { padding: 8px; }
+.grid-card-name { font-size: 11px; color: #333; margin-bottom: 4px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.grid-card-price { font-size: 12px; color: #ff6600; font-weight: 700; margin-bottom: 2px; }
+.grid-card-moq { font-size: 10px; color: #999; margin-bottom: 3px; }
+.grid-card-supplier { font-size: 10px; color: #888; }
+.grid-card-stars { color: #f5a623; font-size: 10px; margin-bottom: 2px; }
+.heart-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  background: rgba(255,255,255,.85);
+  border: none;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+
+/* ===== PRODUCT DETAIL ===== */
+.detail-wrap {
+  max-width: 1200px;
+  margin: 8px auto;
+  padding: 0 12px;
+}
+.detail-top {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Image panel */
+.detail-imgs {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 12px;
+}
+.main-img-box {
+  width: 100%;
+  height: 260px;
+  background: #f8f8f8;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+.thumb-row { display: flex; gap: 6px; overflow-x: auto; }
+.thumb {
+  width: 54px; height: 54px;
+  border: 2px solid #e0e0e0;
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: #fafafa;
+}
+.thumb.active { border-color: #0066cc; }
+
+/* Info panel */
+.detail-info {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 14px;
+}
+.detail-tags { display: flex; gap: 5px; margin-bottom: 7px; flex-wrap: wrap; }
+.dtag {
+  background: #fff0e0;
+  color: #e65c00;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.dtag.blue { background: #e0eeff; color: #0066cc; }
+.dtag.green { background: #e0f5e9; color: #2e7d32; }
+.detail-info h1 { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 7px; color: #222; }
+.detail-rating-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 11px; color: #888; }
+.stars-orange { color: #f5a623; }
+.in-stock { color: #2e7d32; font-weight: 500; }
+
+/* Price table */
+.price-table {
+  border: 1px solid #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+.price-table-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f5f5f5;
+  border-bottom: 1px solid #e0e0e0;
+}
+.price-table-head div { padding: 6px 10px; font-weight: 700; color: #444; }
+.price-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #f0f0f0;
+}
+.price-row:last-child { border-bottom: none; }
+.price-row div { padding: 6px 10px; }
+.price-row div:last-child { color: #ff6600; font-weight: 700; font-size: 12px; }
+
+/* Options */
+.option-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 9px; }
+.option-label { font-size: 11px; color: #888; width: 70px; flex-shrink: 0; padding-top: 3px; }
+.option-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+.obtn {
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 3px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  color: #333;
+}
+.obtn:hover, .obtn.active { border-color: #0066cc; color: #0066cc; background: #f0f7ff; }
+.color-swatch {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  display: inline-block;
+}
+.color-swatch.active { border-color: #0066cc; }
+.qty-row { display: flex; align-items: center; gap: 6px; }
+.qty-row button {
+  width: 24px; height: 24px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  border-radius: 3px;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.qty-row input {
+  width: 52px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 3px;
+  text-align: center;
+  font-size: 12px;
+  outline: none;
+}
+.qty-note { font-size: 10px; color: #999; }
+
+/* Action buttons */
+.detail-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+.btn-cart-main {
+  flex: 1;
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-cart-main:hover { background: #e55a00; }
+.btn-inquiry-main {
+  flex: 1;
+  background: #fff;
+  color: #0066cc;
+  border: 2px solid #0066cc;
+  padding: 10px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-inquiry-main:hover { background: #f0f7ff; }
+
+/* Spec table */
+.spec-mini table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.spec-mini td { padding: 5px 8px; border-bottom: 1px solid #f5f5f5; }
+.spec-mini td:first-child { color: #888; width: 120px; background: #fafafa; }
+
+/* Supplier card */
+.supplier-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.supplier-card h4 { font-size: 12px; font-weight: 700; margin-bottom: 10px; color: #222; }
+.supplier-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.supplier-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #0066cc;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.supplier-name { font-size: 12px; font-weight: 600; color: #0066cc; }
+.supplier-location { font-size: 10px; color: #888; margin-top: 2px; }
+.supplier-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; text-align: center; }
+.s-stat span { font-size: 10px; color: #888; display: block; margin-bottom: 2px; }
+.s-stat strong { font-size: 14px; color: #0066cc; }
+.supplier-btns { display: flex; gap: 6px; }
+.supplier-btns button {
+  flex: 1;
+  padding: 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn-chat { background: #0066cc; color: #fff; border: none; }
+.btn-store { background: none; color: #0066cc; border: 1px solid #0066cc; }
+
+/* Tabs */
+.tabs-box {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.tab-nav-row { display: flex; border-bottom: 1px solid #e0e0e0; }
+.tab-btn {
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #888;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-btn.active { color: #0066cc; border-bottom-color: #0066cc; }
+.tab-content-area { padding: 14px; font-size: 12px; color: #555; line-height: 1.7; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* Related */
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+/* ===== CART PAGE ===== */
+.cart-wrap-layout {
+  max-width: 1200px;
+  margin: 8px auto;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 12px;
+  align-items: start;
+}
+.cart-table-header {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: 30px 65px 1fr 90px 110px 90px 30px;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+}
+.cart-item {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 30px 65px 1fr 90px 110px 90px 30px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.cart-item-thumb {
+  width: 65px; height: 65px;
+  border-radius: 3px;
+  border: 1px solid #eee;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  background: #f8f8f8;
+  overflow: hidden;
+}
+.cart-item-name { font-size: 11px; color: #333; line-height: 1.4; }
+.cart-item-sku { font-size: 10px; color: #999; margin-top: 3px; }
+.cart-item-unit { font-size: 12px; color: #ff6600; font-weight: 600; }
+.cart-qty-ctrl { display: flex; align-items: center; gap: 4px; }
+.cart-qty-ctrl button {
+  width: 22px; height: 22px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  border-radius: 2px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.cart-qty-ctrl input {
+  width: 40px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  padding: 2px;
+  text-align: center;
+  font-size: 11px;
+  outline: none;
+}
+.cart-item-total { font-size: 13px; font-weight: 700; color: #222; }
+.cart-item-del { background: none; border: none; font-size: 16px; color: #bbb; cursor: pointer; }
+.cart-item-del:hover { color: #e00; }
+
+/* Summary */
+.cart-summary {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 14px;
+  position: sticky;
+  top: 70px;
+}
+.cart-summary h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+.sum-row { display: flex; justify-content: space-between; margin-bottom: 7px; font-size: 12px; color: #555; }
+.sum-row.total { font-size: 14px; font-weight: 700; color: #222; margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee; }
+.sum-row .amount { color: #ff6600; }
+.promo-row { display: flex; gap: 5px; margin: 10px 0; }
+.promo-row input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 11px;
+  outline: none;
+}
+.promo-row button {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 6px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.btn-checkout {
+  width: 100%;
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 11px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn-checkout:hover { background: #e55a00; }
+.btn-continue {
+  width: 100%;
+  background: none;
+  color: #0066cc;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.promo-banner-cart {
+  background: #ff6600;
+  color: #fff;
+  border-radius: 3px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.promo-banner-cart p { font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+.promo-banner-cart span { font-size: 10px; opacity: .9; }
+.promo-banner-cart button {
+  background: #fff;
+  color: #ff6600;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Good for near */
+.good-near { margin-top: 14px; }
+.good-near h5 { font-size: 11px; font-weight: 700; margin-bottom: 8px; color: #222; }
+.good-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.good-img {
+  width: 44px; height: 44px;
+  border-radius: 3px;
+  background: #f5f5f5;
+  border: 1px solid #eee;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.good-info { flex: 1; }
+.good-name { font-size: 10px; color: #333; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.good-price { font-size: 11px; color: #ff6600; font-weight: 600; margin-top: 2px; }
+.good-add {
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ===== UTILITY ===== */
+.divider { height: 1px; background: #eee; margin: 10px 0; }
+.green { color: #2e7d32; }
+
+/* Image placeholders with real product colors */
+.img-phone1 { background: linear-gradient(135deg, #ff4444, #cc0000); }
+.img-phone2 { background: linear-gradient(135deg, #2196F3, #0d47a1); }
+.img-phone3 { background: linear-gradient(135deg, #9C27B0, #4a0072); }
+.img-camera { background: linear-gradient(135deg, #333, #666); }
+.img-laptop { background: linear-gradient(135deg, #607D8B, #37474F); }
+.img-watch { background: linear-gradient(135deg, #FF9800, #E65100); }
+.img-headphones { background: linear-gradient(135deg, #009688, #004D40); }
+.img-shirt { background: linear-gradient(135deg, #e0e0e0, #bdbdbd); }
+.img-jeans { background: linear-gradient(135deg, #1565C0, #0d47a1); }
+.img-jacket { background: linear-gradient(135deg, #795548, #4e342e); }
+.img-bag { background: linear-gradient(135deg, #F57F17, #E65100); }
+.img-shoes { background: linear-gradient(135deg, #546E7A, #263238); }
+.img-green { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+.img-teal { background: linear-gradient(135deg, #006064, #00838f); }
+</style>
+</head>
+<body>
+
+<!-- ████████ SHARED HEADER (used on all pages) ████████ -->
+<div id="shared-header">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span onclick="showPage('home')">Buy on Brand</span>
+        <span>|</span>
+        <span>Sell on Brand</span>
+        <span>|</span>
+        <span>Help &amp; Support</span>
+      </div>
+      <div class="topbar-right">
+        <span>Ship to: <img src="assets/assets/Layout1/Image/flags/DE@2x.png" alt="USA" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"></span>
+        <span>|</span>
+        <span>English ▾</span>
+        <span>|</span>
+        <span>USD ▾</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="logo" onclick="showPage('home')">Brand</div>
+      <div class="search-wrap">
+        <input type="text" placeholder="Search products, suppliers...">
+        <select class="search-cat">
+          <option>All Categories</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+          <option>Machinery</option>
+        </select>
+        <button>Search</button>
+      </div>
+      <div class="header-actions">
+        <div class="haction">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+          Search
+        </div>
+        <div class="haction">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><path stroke-linecap="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0"/></svg>
+          Sign In
+        </div>
+        <div class="haction">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><path stroke-linecap="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+          Wishlist
+        </div>
+        <div class="haction cart-wrap" onclick="showPage('cart')">
+          <div style="position:relative;display:inline-block">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5" width="18" height="18"><path stroke-linecap="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+            <span class="cart-count" id="cart-count">3</span>
+          </div>
+          Cart
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav Bar -->
+  <div class="navbar">
+    <div class="navbar-inner">
+      <span class="nlink active" onclick="showPage('home')">Home</span>
+      <span class="nlink" onclick="showPage('listing')">Electronics</span>
+      <span class="nlink">Home &amp; Garden</span>
+      <span class="nlink">Clothing &amp; Apparel</span>
+      <span class="nlink">Machinery</span>
+      <span class="nlink">Beauty &amp; Health</span>
+      <span class="nlink">Auto</span>
+      <span class="nlink">Sports</span>
+      <span class="nlink">Toys</span>
+      <span class="nlink red">Flash Deals <img src="assets/assets/Image/tech/flame-flat-style_78370-7477.avif" alt="Hot" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"></span>
+      <div class="navbar-right">
+        <span><img src="assets/assets/Layout1/Image/flags/US@2x.png" alt="USA" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> USA</span>
+        <span>|</span>
+        <span><img src="assets/assets/Layout1/Image/flags/DE@2x.png" alt="Germany" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Top Picks</span>
+        <span>|</span>
+        <span><img src="assets/assets/Layout1/Image/flags/CN@2x.png" alt="China" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Top Plus</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████████████████████████████████
+     PAGE 1: HOMEPAGE
+     ████████████████████████████████████ -->
+<div id="home" class="page active">
+
+  <!-- Hero Section -->
+  <div class="home-hero">
+    <!-- Left Category Sidebar -->
+    <div class="cat-sidebar">
+      <div class="cat-sidebar-item" onclick="showPage('listing')">Computers <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Cameras <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Phones <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">TV &amp; Audio <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Tablets <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Home &amp; Garden <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Clothing <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Sports &amp; Outdoors <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Auto &amp; Vehicles <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Beauty &amp; Health <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Toys &amp; Games <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Tools &amp; Hardware <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">Food &amp; Beverages <span class="arrow">›</span></div>
+      <div class="cat-sidebar-item">More Categories <span class="arrow">›</span></div>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-tag">Latest Trending</div>
+        <h2>Electronic Items<br>Best Deals</h2>
+        <button class="btn-shopnow" onclick="showPage('listing')">SHOP NOW</button>
+      </div>
+      <div class="hero-img-mock"><img src="assets/assets/Image/backgrounds/Banner-board-800x420 2.png" alt="Headphones" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+     
+    </div>
+
+    <!-- Right Panels -->
+    <div class="hero-panels">
+      <div class="hero-panel">
+        <h4>Smart Phones</h4>
+        <p>Up to 40% off<br>Min. order: 10 pcs</p>
+      </div>
+      <div class="hero-panel">
+        <h4>Headphones</h4>
+        <p>Best sellers<br>From $12.00/pc</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-wrap">
+
+    <!-- Electronics Section -->
+    <div class="home-section">
+      <div class="sec-header">
+        <span class="sec-title">Electronics &amp; Gadgets</span>
+        <span class="sec-more" onclick="showPage('listing')">Source now ›</span>
+      </div>
+      <div class="cat-box">
+        <div class="cat-box-left">
+          <div>
+            <h3>Consumer Electronics</h3>
+            <p>Explore top electronics from verified suppliers worldwide</p>
+          </div>
+          <button class="btn-explore" onclick="showPage('listing')">Explore Now</button>
+        </div>
+        <div class="cat-box-items">
+          <div class="cat-item" onclick="showPage('detail')">
+            <div class="cat-item-img img-phone1"><img src="assets/assets/Image/tech/image 32.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Smart Phones</span>
+            <span class="cat-item-price">From $99.00</span>
+          </div>
+          <div class="cat-item" onclick="showPage('detail')">
+            <div class="cat-item-img img-camera"><img src="assets/assets/Image/tech/6.png" alt="Camera" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Cameras</span>
+            <span class="cat-item-price">From $45.00</span>
+          </div>
+          <div class="cat-item" onclick="showPage('detail')">
+            <div class="cat-item-img img-headphones"><img src="assets/assets/Image/tech/image 86.png" alt="Headphones" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Headphones</span>
+            <span class="cat-item-price">From $12.00</span>
+          </div>
+          <div class="cat-item" onclick="showPage('detail')">
+            <div class="cat-item-img img-laptop"><img src="assets/assets/Image/tech/image 34.png" alt="Laptop" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Laptops</span>
+            <span class="cat-item-price">From $199.00</span>
+          </div>
+          <div class="cat-item" onclick="showPage('detail')">
+            <div class="cat-item-img img-watch"><img src="assets/assets/Image/tech/8.png" alt="Watch" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Smart Watches</span>
+            <span class="cat-item-price">From $29.00</span>
+          </div>
+          <div class="cat-item">
+            <div class="cat-item-img" style="background:#f0f0f0"><img src="assets/assets/Image/tech/image 34.png" alt="Monitor" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Monitors</span>
+            <span class="cat-item-price">From $89.00</span>
+          </div>
+          <div class="cat-item">
+            <div class="cat-item-img" style="background:#f5e6ff"><img src="assets/assets/Image/tech/image 29.png" alt="Gaming" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Gaming</span>
+            <span class="cat-item-price">From $9.00</span>
+          </div>
+          <div class="cat-item">
+            <div class="cat-item-img" style="background:#e0ffe0"><img src="assets/assets/Image/tech/image 34.png" alt="TV" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Smart TVs</span>
+            <span class="cat-item-price">From $149.00</span>
+          </div>
+          <div class="cat-item">
+            <div class="cat-item-img" style="background:#fff0e0"><img src="assets/assets/Image/tech/image 33.png" alt="Power Bank" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Canon Cameras</span>
+            <span class="cat-item-price">From $35.00</span>
+          </div>
+          <div class="cat-item">
+            <div class="cat-item-img" style="background:#e0f0ff"><img src="assets/assets/Image/tech/image 85.png" alt="Printer" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+            <span class="cat-item-name">Electric Kettle</span>
+            <span class="cat-item-price">From $49.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home & Garden Section -->
+    <div class="home-section">
+      <div class="sec-header">
+        <span class="sec-title">Home &amp; Garden</span>
+        <span class="sec-more">Source now ›</span>
+      </div>
+      <div class="cat-box">
+        <div class="cat-box-left" style="background:#f0f8f0">
+          <div>
+            <h3 style="color:#2e7d32">Home Furniture &amp; Décor</h3>
+            <p>Premium quality home products from top suppliers</p>
+          </div>
+          <button class="btn-explore" style="background:#2e7d32">Explore Now</button>
+        </div>
+        <div class="cat-box-items">
+          <div class="cat-item"><div class="cat-item-img" style="background:#e8f5e9"><img src="assets/assets/Image/interior/1.png" alt="Sofa" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Sofas</span><span class="cat-item-price">From $89.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#f3e5f5"><img src="assets/assets/Image/interior/image 89.png" alt="Plant" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Indoor Plants</span><span class="cat-item-price">From $3.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#fff3e0"><img src="assets/assets/Image/interior/image 93.png" alt="Bed" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Bedding</span><span class="cat-item-price">From $12.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#e3f2fd"><img src="assets/assets/Image/interior/8.png" alt="Cookware" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Cookware</span><span class="cat-item-price">From $8.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#fce4ec"><img src="assets/assets/Image/interior/images.jpeg" alt="Chair" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Chairs</span><span class="cat-item-price">From $25.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#e8f5e9"><img src="assets/assets/Image/interior/7.png" alt="Curtains" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Curtains</span><span class="cat-item-price">From $6.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#fff8e1"><img src="assets/assets/Image/interior/6.png" alt="Lighting" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Lighting</span><span class="cat-item-price">From $4.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#e0f7fa"><img src="assets/assets/Image/interior/3.png" alt="Decor" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Décor</span><span class="cat-item-price">From $2.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#f3e5f5"><img src="assets/assets/Image/interior/mirror.jpg" alt="Mirror" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Mirrors</span><span class="cat-item-price">From $15.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#fbe9e7"><img src="assets/assets/Image/interior/9.png" alt="Cleaning" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Cleaning</span><span class="cat-item-price">From $1.50</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stationary section -->
+    <div class="home-section">
+      <div class="sec-header">
+        <span class="sec-title">Stationary &amp; Office</span>
+        <span class="sec-more">Source now ›</span>
+      </div>
+      <div class="cat-box">
+        <div class="cat-box-left" style="background:#f0f0ff">
+          <div>
+            <h3 style="color:#3949ab">Office &amp; School Supplies</h3>
+            <p>Quality stationery from verified manufacturers</p>
+          </div>
+          <button class="btn-explore" style="background:#3949ab">Explore Now</button>
+        </div>
+        <div class="cat-box-items">
+          <div class="cat-item"><div class="cat-item-img" style="background:#e8eaf6"><img src="assets/assets/Image/tech/8.png" alt="Pen" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name"> Smart Watches</span><span class="cat-item-price">From $0.50</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#fff3e0"><img src="assets/assets/Image/tech/6.png" alt="Notebook" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Camera</span><span class="cat-item-price">From $1.20</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#e8f5e9"><img src="assets/assets/Image/tech/image 86.png" alt="Folder" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">headphones</span><span class="cat-item-price">From $0.80</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#fce4ec"><img src="assets/assets/Image/tech/image 29.png" alt="Marker" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Gaming</span><span class="cat-item-price">From $0.60</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#e0f7fa"><img src="assets/assets/Image/tech/image 34.png" alt="Ruler" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Laptop</span><span class="cat-item-price">From $0.30</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#f3e5f5"><img src="assets/assets/Image/tech/image 32.png" alt="Pin" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Smart Phone</span><span class="cat-item-price">From $0.40</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#fff8e1"><img src="assets/assets/Image/tech/image 34.png" alt="Organizer" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Monitors</span><span class="cat-item-price">From $3.00</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#e0f2f1"><img src="assets/assets/Image/tech/6.png" alt="Monitor" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">GoPro Camera</span><span class="cat-item-price">From $2.50</span></div>
+         <div class="cat-item"><div class="cat-item-img" style="background:#fbe9e7"><img src="assets/assets/Image/tech/image 85.png" alt="Paper Clip" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Electric Kettle</span><span class="cat-item-price">From $0.10</span></div>
+          <div class="cat-item"><div class="cat-item-img" style="background:#e8eaf6"><img src="assets/assets/Image/tech/image 33.png" alt="Filing Box" style="width:100%;height:100%;object-fit:contain;display:block"></div><span class="cat-item-name">Canon Camera</span><span class="cat-item-price">From $1.80</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RFQ Banner -->
+    <div class="rfq-section">
+      <div class="rfq-box">
+        <div class="rfq-left">
+          <h3>An easy way to send<br>requests to all suppliers</h3>
+          <p style="margin-top:6px">Tell us what you need<br>and find the right supplier for you!</p>
+        </div>
+        <div class="rfq-right">
+          <div class="rfq-row">
+            <input type="text" placeholder="Item name">
+            <input type="text" placeholder="Quantity">
+            <select><option>Pieces</option><option>Boxes</option><option>Kg</option></select>
+          </div>
+          <button class="btn-send">Send inquiry to suppliers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommended Items -->
+    <div class="home-section">
+      <div class="sec-header">
+        <span class="sec-title">Recommended Items</span>
+        <span class="sec-more" onclick="showPage('listing')">View all ›</span>
+      </div>
+      <div class="rec-grid">
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img img-shirt"><img src="assets/assets/Layout/alibaba/Image/cloth/Bitmap.png" alt="Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body">
+            <div class="prod-card-name">Shirts</div>
+            <div class="prod-card-price">$8.00</div>
+            <div class="prod-card-moq">Min. order 100</div>
+          </div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img img-jacket"><img src="assets/assets/Layout/alibaba/Image/cloth/2 1.png" alt="Jacket" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body">
+            <div class="prod-card-name">Jackets</div>
+            <div class="prod-card-price">$22.00</div>
+            <div class="prod-card-moq">Min. order 50</div>
+          </div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img img-jeans"><img src="assets/assets/Layout/alibaba/Image/cloth/Bitmap (2).png" alt="Jeans" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body">
+            <div class="prod-card-name">Denim Jeans</div>
+            <div class="prod-card-price">$14.00</div>
+            <div class="prod-card-moq">Min. order 200</div>
+          </div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img img-jeans" style="background:linear-gradient(135deg,#1e3a5f,#0d2137)"><img src="assets/assets/Layout/alibaba/Image/cloth/image 24.png" alt="Handbag" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body">
+            <div class="prod-card-name">Backpacks</div>
+            <div class="prod-card-price">$18.00</div>
+            <div class="prod-card-moq">Min. order 50</div>
+          </div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img img-shoes"><img src="assets/assets/Layout/alibaba/Image/cloth/image 26.png" alt="Shoes" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body">
+            <div class="prod-card-name">Sneakers</div>
+            <div class="prod-card-price">$24.00</div>
+            <div class="prod-card-moq">Min. order 100</div>
+          </div>
+        </div>
+      </div>
+      <!-- Second row -->
+      <div class="rec-grid" style="margin-top:8px">
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img img-jeans" style="background:linear-gradient(135deg,#2196F3,#0d47a1)"><img src="assets/assets/Layout/alibaba/Image/cloth/Bitmap (2).png" alt="Jeans" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body"><div class="prod-card-name">Blue Jeans</div><div class="prod-card-price">$15.00</div><div class="prod-card-moq">Min. order 200</div></div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img img-headphones"><img src="assets/assets/Image/tech/image 29.png" alt="Headphones" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body"><div class="prod-card-name">Headphones</div><div class="prod-card-price">$28.00</div><div class="prod-card-moq">Min. order 30</div></div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img" style="background:linear-gradient(135deg,#4caf50,#1b5e20);display:flex;align-items:center;justify-content:center;font-size:48px"><img src="assets/assets/Image/interior/3.png" alt="Backpack" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body"><div class="prod-card-name">Bags</div><div class="prod-card-price">$12.00</div><div class="prod-card-moq">Min. order 50</div></div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img" style="background:linear-gradient(135deg,#795548,#3e2723);display:flex;align-items:center;justify-content:center;font-size:48px"><img src="assets/assets/Image/tech/image 85.png" alt="Thermos" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body"><div class="prod-card-name">Thermos Bottles</div><div class="prod-card-price">$6.50</div><div class="prod-card-moq">Min. order 100</div></div>
+        </div>
+        <div class="prod-card" onclick="showPage('detail')">
+          <div class="prod-card-img" style="background:linear-gradient(135deg,#ff7043,#bf360c);display:flex;align-items:center;justify-content:center;font-size:48px"><img src="assets/assets/Image/interior/6.png" alt="Sports" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="prod-card-body"><div class="prod-card-name">Sports Items</div><div class="prod-card-price">$5.00</div><div class="prod-card-moq">Min. order 50</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Extra Services -->
+    <div class="home-section">
+      <div class="sec-header">
+        <span class="sec-title">Our extra services</span>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-card-img" style="background:linear-gradient(135deg,#1565c0,#0d47a1)"><img src="assets/assets/Image/backgrounds/Mask group.png" alt="Logistics" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="service-card-body"><h4>Logistics service</h4><p>Door-to-door delivery solutions</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img" style="background:linear-gradient(135deg,#2e7d32,#1b5e20)"><img src="assets/assets/Image/backgrounds/Mask group (1).png" alt="Quality" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="service-card-body"><h4>Quality assurance</h4><p>Pre-shipment inspection service</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img" style="background:linear-gradient(135deg,#6a1b9a,#4a148c)"><img src="assets/assets/Image/backgrounds/image 106.png" alt="Search" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="service-card-body"><h4>Sourcing service</h4><p>Find verified manufacturers</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img" style="background:linear-gradient(135deg,#e65100,#bf360c)"><img src="assets/assets/Image/backgrounds/image 107.png" alt="Payment" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="service-card-body"><h4>Trade assurance</h4><p>Secure payment protection</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suppliers by region -->
+    <div class="home-section">
+      <div class="sec-header">
+        <span class="sec-title">Suppliers by region</span>
+      </div>
+      <div class="region-grid">
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/US@2x.png" alt="USA" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> USA</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/GB@2x.png" alt="UK" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> UK</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/DE@2x.png" alt="Germany" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Germany</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/japan.png" alt="Japan" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Japan</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/FR@2x.png" alt="France" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> France</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/CN@2x.png" alt="China" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> China</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/in.png" alt="India" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> India</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/br.png" alt="Brazil" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Brazil</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/IT@2x.png" alt="Mexico" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Mexico</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/kr.png" alt="Korea" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Korea</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/IT@2x.png" alt="Italy" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Italy</div>
+        <div class="region-item"><img src="assets/assets/Layout1/Image/flags/CN@2x.png" alt="Turkey" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Turkey</div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-box">
+      <p>Subscribe to our newsletter to get updates on our latest offers!</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email">
+        <button class="btn-subscribe">Subscribe</button>
+      </div>
+    </div>
+
+  </div><!-- /home-wrap -->
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo">Brand</div>
+        <p>Brand is the world's leading B2B marketplace. Our platform connects buyers and sellers from 200+ countries and regions worldwide.</p>
+        <div class="app-btns">
+          <div class="app-btn"><img src="assets/assets/Layout/Misc/market-button.png" alt="Apple" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> App Store</div>
+          <div class="app-btn">▶ Google Play</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>About</h5>
+        <ul>
+          <li><a href="#">About Brand</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Policies</a></li>
+          <li><a href="#">Brand Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>For Buyers</h5>
+        <ul>
+          <li><a href="#">How to Buy</a></li>
+          <li><a href="#">Trade Assurance</a></li>
+          <li><a href="#">Buyer Protection</a></li>
+          <li><a href="#">Submit RFQ</a></li>
+          <li><a href="#">Logistics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>For Suppliers</h5>
+        <ul>
+          <li><a href="#">Start Selling</a></li>
+          <li><a href="#">Seller Center</a></li>
+          <li><a href="#">Memberships</a></li>
+          <li><a href="#">Learning Center</a></li>
+          <li><a href="#">Partner Program</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Report Abuse</a></li>
+          <li><a href="#">Legal Notice</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" style="max-width:1200px;margin:0 auto;padding:10px 12px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#999">
+      <span>© 2024 Brand.com. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#">Facebook</a><a href="#">Twitter</a><a href="#">LinkedIn</a><a href="#">YouTube</a>
+      </div>
+      <span><img src="assets/assets/Layout1/Image/flags/FR@2x.png" alt="Globe" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> English | <img src="assets/assets/Layout1/Image/flags/DK@2x.png" alt="USA" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> USD</span>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ████████████████████████████████████
+     PAGE 2: LISTING (LIST VIEW)
+     ████████████████████████████████████ -->
+<div id="listing" class="page">
+  <div class="breadcrumb">
+    <span class="bc" onclick="showPage('home')">Home</span> ›
+    <span class="bc">Electronics</span> ›
+    <span>Smartphones</span>
+  </div>
+  <div class="listing-layout">
+    <!-- Filter Panel -->
+    <div class="filter-panel">
+      <div class="filter-section">
+        <div class="filter-section-title">Category <span>Clear</span></div>
+        <div class="filter-check"><input type="checkbox" checked> Smartphones (1,284)</div>
+        <div class="filter-check"><input type="checkbox"> Feature Phones (321)</div>
+        <div class="filter-check"><input type="checkbox"> Refurbished (892)</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Price <span>Clear</span></div>
+        <div class="price-inputs">
+          <input type="text" value="$0" placeholder="Min">
+          <span>—</span>
+          <input type="text" value="$999" placeholder="Max">
+          <button>OK</button>
+        </div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Min. Order <span>Clear</span></div>
+        <div class="filter-check"><input type="checkbox"> 1 piece</div>
+        <div class="filter-check"><input type="checkbox" checked> 5 pieces</div>
+        <div class="filter-check"><input type="checkbox"> 10 pieces</div>
+        <div class="filter-check"><input type="checkbox"> 50 pieces</div>
+        <div class="filter-check"><input type="checkbox"> 100+ pieces</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Supplier Country <span>More</span></div>
+        <div class="filter-check"><input type="checkbox" checked> China</div>
+        <div class="filter-check"><input type="checkbox"> South Korea</div>
+        <div class="filter-check"><input type="checkbox"> USA</div>
+        <div class="filter-check"><input type="checkbox"> Japan</div>
+        <div class="filter-check"><input type="checkbox"> Germany</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Color <span>More</span></div>
+        <div class="filter-check"><input type="checkbox"> Blue</div>
+        <div class="filter-check"><input type="checkbox"> Black</div>
+        <div class="filter-check"><input type="checkbox"> Red</div>
+        <div class="filter-check"><input type="checkbox"> White</div>
+        <div class="filter-check"><input type="checkbox"> Green</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">RAM <span>More</span></div>
+        <div class="filter-check"><input type="checkbox"> 4GB</div>
+        <div class="filter-check"><input type="checkbox"> 6GB</div>
+        <div class="filter-check"><input type="checkbox" checked> 8GB</div>
+        <div class="filter-check"><input type="checkbox"> 12GB</div>
+        <div class="filter-check"><input type="checkbox"> 16GB</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Storage</div>
+        <div class="filter-check"><input type="checkbox"> 64GB</div>
+        <div class="filter-check"><input type="checkbox"> 128GB</div>
+        <div class="filter-check"><input type="checkbox" checked> 256GB</div>
+        <div class="filter-check"><input type="checkbox"> 512GB</div>
+        <div class="filter-check"><input type="checkbox"> 1TB</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Certifications</div>
+        <div class="filter-check"><input type="checkbox"> CE</div>
+        <div class="filter-check"><input type="checkbox"> FCC</div>
+        <div class="filter-check"><input type="checkbox"> ISO 9001</div>
+        <div class="filter-check"><input type="checkbox"> RoHS</div>
+      </div>
+    </div>
+
+    <!-- Products Main -->
+    <div class="listing-main">
+      <div class="listing-toolbar">
+        <div class="result-count">Showing <strong>1,284 products</strong> for "smartphones"</div>
+        <div class="toolbar-sort">
+          Sort by:
+          <select>
+            <option>Best Match</option>
+            <option>Lowest Price</option>
+            <option>Highest Price</option>
+            <option>Most Orders</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <div class="view-btns">
+            <button class="vbtn active">☰</button>
+            <button class="vbtn" onclick="showPage('grid')">⊞</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- List Item 1 -->
+      <div class="list-item" onclick="showPage('detail')">
+        <div class="list-item-img img-phone1"><img src="assets/assets/Image/tech/image 23.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div class="list-item-info">
+          <h3>Apple iPhone 14 Pro Max – 256GB – Space Black – Wholesale Factory Unlocked</h3>
+          <div class="list-item-price">$902.00 – $955.00 <span>/ piece</span></div>
+          <div class="list-item-meta">
+            <span class="meta-pill">Min. Order: 5 pieces</span>
+            <span class="meta-pill meta-verified">✓ Verified Supplier</span>
+            <span class="meta-pill">Fast Delivery</span>
+            <span class="meta-star">★★★★★</span>
+            <span style="font-size:10px;color:#999">(342)</span>
+          </div>
+          <div class="list-item-desc">Factory sealed Apple iPhone 14 Pro Max. All colors and storage options available. FCC certified. Sample orders welcome. OEM/ODM available upon request.</div>
+          <div class="list-item-supplier"><img src="assets/assets/Image/tech/image 23.png" alt="Factory" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Shenzhen Apple Electronics Co., Ltd · China · 6YRS</div>
+        </div>
+        <div class="list-item-actions">
+          <div class="supplier-stats">
+            <span>Response Rate</span>
+            <strong>98.2%</strong>
+            <span style="display:block;margin-top:4px">Transactions</span>
+            <strong>$2.4M+</strong>
+          </div>
+          <button class="btn-contact">Contact Supplier</button>
+          <button class="btn-addcart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- List Item 2 -->
+      <div class="list-item" onclick="showPage('detail')">
+        <div class="list-item-img img-phone2"><img src="assets/assets/Image/tech/image 33.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div class="list-item-info">
+          <h3>Samsung Galaxy S23 Ultra 5G – 512GB – Phantom Black – Global Version</h3>
+          <div class="list-item-price">$902.00 – $955.00 <span>/ piece</span></div>
+          <div class="list-item-meta">
+            <span class="meta-pill">Min. Order: 10 pieces</span>
+            <span class="meta-pill meta-verified">✓ Verified Supplier</span>
+            <span class="meta-star">★★★★☆</span>
+            <span style="font-size:10px;color:#999">(187)</span>
+          </div>
+          <div class="list-item-desc">Samsung Galaxy S23 Ultra with built-in S Pen. 200MP camera system. Snapdragon 8 Gen 2 processor. Available in all colors. Fast international shipping.</div>
+          <div class="list-item-supplier"><img src="assets/assets/Image/tech/image 33.png" alt="Factory" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Korea Electronics International · South Korea · 8YRS</div>
+        </div>
+        <div class="list-item-actions">
+          <div class="supplier-stats"><span>Response Rate</span><strong>95.8%</strong><span style="display:block;margin-top:4px">Transactions</span><strong>$5.1M+</strong></div>
+          <button class="btn-contact">Contact Supplier</button>
+          <button class="btn-addcart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- List Item 3 (Laptop) -->
+      <div class="list-item" onclick="showPage('detail')">
+        <div class="list-item-img img-laptop"><img src="assets/assets/Image/tech/image 34.png" alt="Laptop" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div class="list-item-info">
+          <h3>Business Laptop 14" Intel Core i7 – 16GB RAM 512GB SSD – Windows 11</h3>
+          <div class="list-item-price">$902.00 – $955.00 <span>/ piece</span></div>
+          <div class="list-item-meta">
+            <span class="meta-pill">Min. Order: 3 pieces</span>
+            <span class="meta-pill meta-verified">✓ Verified Supplier</span>
+            <span class="meta-pill">🏷️ Hot Deal</span>
+            <span class="meta-star">★★★★★</span>
+            <span style="font-size:10px;color:#999">(523)</span>
+          </div>
+          <div class="list-item-desc">Slim and powerful business laptop. Full HD IPS display, backlit keyboard, fingerprint reader. Suitable for office work and light gaming. Bulk pricing available.</div>
+          <div class="list-item-supplier"><img src="assets/assets/Image/tech/image 34.png" alt="Factory" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Guangzhou Computer World Co., Ltd · China · 5YRS</div>
+        </div>
+        <div class="list-item-actions">
+          <div class="supplier-stats"><span>Response Rate</span><strong>99.1%</strong><span style="display:block;margin-top:4px">Transactions</span><strong>$3.7M+</strong></div>
+          <button class="btn-contact">Contact Supplier</button>
+          <button class="btn-addcart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- List Item 4 (Watch) -->
+      <div class="list-item" onclick="showPage('detail')">
+        <div class="list-item-img img-watch"><img src="assets/assets/Image/tech/8.png" alt="Watch" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div class="list-item-info">
+          <h3>Smart Watch Fitness Tracker – GPS – Heart Rate – SpO2 – Water Resistant</h3>
+          <div class="list-item-price">$902.00 – $955.00 <span>/ piece</span></div>
+          <div class="list-item-meta">
+            <span class="meta-pill">Min. Order: 20 pieces</span>
+            <span class="meta-pill meta-verified">✓ Verified Supplier</span>
+            <span class="meta-star">★★★★☆</span>
+            <span style="font-size:10px;color:#999">(98)</span>
+          </div>
+          <div class="list-item-desc">Feature-packed smartwatch with AMOLED display, GPS tracking, sleep monitoring, heart rate sensor and 7-day battery life. Custom branding available.</div>
+          <div class="list-item-supplier"><img src="assets/assets/Image/tech/8.png" alt="Factory" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Dongguan Smart Devices Co. · China · 4YRS</div>
+        </div>
+        <div class="list-item-actions">
+          <div class="supplier-stats"><span>Response Rate</span><strong>92.4%</strong><span style="display:block;margin-top:4px">Transactions</span><strong>$1.2M+</strong></div>
+          <button class="btn-contact">Contact Supplier</button>
+          <button class="btn-addcart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- List Item 5 (Headphones) -->
+      <div class="list-item" onclick="showPage('detail')">
+        <div class="list-item-img img-headphones"><img src="assets/assets/Image/tech/image 29.png" alt="Headphones" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div class="list-item-info">
+          <h3>Wireless Noise Cancelling Headphones – Bluetooth 5.3 – 30H Battery Life</h3>
+          <div class="list-item-price">$902.00 – $955.00 <span>/ piece</span></div>
+          <div class="list-item-meta">
+            <span class="meta-pill">Min. Order: 30 pieces</span>
+            <span class="meta-pill meta-verified">✓ Verified Supplier</span>
+            <span class="meta-star">★★★★★</span>
+            <span style="font-size:10px;color:#999">(276)</span>
+          </div>
+          <div class="list-item-desc">Premium over-ear headphones with active noise cancellation, hi-res audio certification, and comfortable memory foam ear cushions. OEM logo printing available.</div>
+          <div class="list-item-supplier"><img src="assets/assets/Image/tech/image 29.png" alt="Factory" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Shenzhen Audio Technology Co. · China · 7YRS</div>
+        </div>
+        <div class="list-item-actions">
+          <div class="supplier-stats"><span>Response Rate</span><strong>97.3%</strong><span style="display:block;margin-top:4px">Transactions</span><strong>$890K+</strong></div>
+          <button class="btn-contact">Contact Supplier</button>
+          <button class="btn-addcart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="newsletter-strip">
+        <span>Subscribe to our newsletter to get latest offers on this category</span>
+        <button>Subscribe</button>
+      </div>
+
+      <div class="pagination">
+        <button class="pg-btn active">1</button>
+        <button class="pg-btn">2</button>
+        <button class="pg-btn">3</button>
+        <button class="pg-btn">4</button>
+        <button class="pg-btn">5</button>
+        <button class="pg-btn">›</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand"><div class="footer-logo">Brand</div><p>Connecting global buyers and suppliers.</p><div class="app-btns"><div class="app-btn"><img src="assets/icons/apple.png" alt="Apple" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> App Store</div><div class="app-btn">▶ Google Play</div></div></div>
+      <div class="footer-col"><h5>About</h5><ul><li><a href="#">About Brand</a></li><li><a href="#">Careers</a></li><li><a href="#">News</a></li></ul></div>
+      <div class="footer-col"><h5>For Buyers</h5><ul><li><a href="#">How to Buy</a></li><li><a href="#">Trade Assurance</a></li><li><a href="#">Buyer Protection</a></li></ul></div>
+      <div class="footer-col"><h5>For Suppliers</h5><ul><li><a href="#">Start Selling</a></li><li><a href="#">Seller Center</a></li></ul></div>
+      <div class="footer-col"><h5>Help</h5><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    </div>
+    <div style="border-top:1px solid #eee;padding:10px 12px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:10px;color:#999">
+      <span>© 2024 Brand.com</span><div class="footer-socials"><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">Instagram</a></div><span><img src="assets/icons/globe.png" alt="Globe" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> English | <img src="assets/icons/flag-us.png" alt="USA" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> USD</span>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ████████████████████████████████████
+     PAGE 3: GRID VIEW
+     ████████████████████████████████████ -->
+<div id="grid" class="page">
+  <div class="breadcrumb">
+    <span class="bc" onclick="showPage('home')">Home</span> ›
+    <span class="bc" onclick="showPage('listing')">Electronics</span> ›
+    <span>Smartphones</span>
+  </div>
+  <div class="listing-layout">
+    <!-- Same filter panel -->
+    <div class="filter-panel">
+      <div class="filter-section">
+        <div class="filter-section-title">Category</div>
+        <div class="filter-check"><input type="checkbox" checked> Smartphones (1,284)</div>
+        <div class="filter-check"><input type="checkbox"> Cameras (654)</div>
+        <div class="filter-check"><input type="checkbox"> Laptops (987)</div>
+        <div class="filter-check"><input type="checkbox"> Tablets (432)</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Price</div>
+        <div class="price-inputs"><input type="text" value="$0"><span>—</span><input type="text" value="$999"><button>OK</button></div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Min. Order</div>
+        <div class="filter-check"><input type="checkbox"> 1 piece</div>
+        <div class="filter-check"><input type="checkbox" checked> 5 pieces</div>
+        <div class="filter-check"><input type="checkbox"> 50 pieces</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Supplier Country</div>
+        <div class="filter-check"><input type="checkbox" checked> China</div>
+        <div class="filter-check"><input type="checkbox"> South Korea</div>
+        <div class="filter-check"><input type="checkbox"> USA</div>
+        <div class="filter-check"><input type="checkbox"> Japan</div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section-title">Rating</div>
+        <div class="filter-check"><input type="checkbox"> ★★★★★ 5 stars</div>
+        <div class="filter-check"><input type="checkbox" checked> ★★★★ 4+ stars</div>
+        <div class="filter-check"><input type="checkbox"> ★★★ 3+ stars</div>
+      </div>
+    </div>
+
+    <div class="listing-main">
+      <div class="listing-toolbar">
+        <div class="result-count">Showing <strong>1,284 products</strong> for "smartphones"</div>
+        <div class="toolbar-sort">
+          Sort by: <select><option>Best Match</option><option>Lowest Price</option><option>Most Orders</option></select>
+        </div>
+        <div class="toolbar-right">
+          <div class="view-btns">
+            <button class="vbtn" onclick="showPage('listing')">☰</button>
+            <button class="vbtn active">⊞</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-grid-4">
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-phone1"><img src="assets/assets/Image/tech/image 32.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★★</div>
+            <div class="grid-card-name">Apple iPhone 14 Pro 256GB Space Black</div>
+            <div class="grid-card-price">$902.00 – $955.00</div>
+            <div class="grid-card-moq">Min. order: 5 pieces</div>
+            <div class="grid-card-supplier">Shenzhen Electronics</div>
+          </div>
+        </div>
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-phone2"><img src="assets/assets/Image/tech/image 33.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★☆</div>
+            <div class="grid-card-name">Samsung Galaxy S23 Ultra 512GB</div>
+            <div class="grid-card-price">$750.00 – $840.00</div>
+            <div class="grid-card-moq">Min. order: 10 pieces</div>
+            <div class="grid-card-supplier">Korea Electronics</div>
+          </div>
+        </div>
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-phone3"><img src="assets/assets/Image/tech/image 23.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★★</div>
+            <div class="grid-card-name">Xiaomi 13 Pro 5G Global 512GB</div>
+            <div class="grid-card-price">$580.00 – $620.00</div>
+            <div class="grid-card-moq">Min. order: 20 pieces</div>
+            <div class="grid-card-supplier">Guangzhou Mobile</div>
+          </div>
+        </div>
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-camera"><img src="assets/assets/Image/tech/6.png" alt="Camera" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★★</div>
+            <div class="grid-card-name">Canon EOS R50 Mirrorless Camera Kit</div>
+            <div class="grid-card-price">$299.00 – $350.00</div>
+            <div class="grid-card-moq">Min. order: 3 pieces</div>
+            <div class="grid-card-supplier">Camera World HK</div>
+          </div>
+        </div>
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-laptop"><img src="assets/assets/Image/tech/image 34.png" alt="Laptop" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★★</div>
+            <div class="grid-card-name">MacBook Pro M2 14" Space Gray</div>
+            <div class="grid-card-price">$1,450 – $1,600</div>
+            <div class="grid-card-moq">Min. order: 2 pieces</div>
+            <div class="grid-card-supplier">Apple OEM Partner</div>
+          </div>
+        </div>
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-watch"><img src="assets/assets/Image/tech/8.png" alt="Watch" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★☆</div>
+            <div class="grid-card-name">Apple Watch Series 8 GPS 45mm</div>
+            <div class="grid-card-price">$280.00 – $320.00</div>
+            <div class="grid-card-moq">Min. order: 10 pieces</div>
+            <div class="grid-card-supplier">Watch World Ltd</div>
+          </div>
+        </div>
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-phone1" style="background:linear-gradient(135deg,#ff9800,#e65100)"><img src="assets/assets/Image/tech/image 23.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★☆</div>
+            <div class="grid-card-name">OnePlus 11 Pro 5G 16GB 256GB</div>
+            <div class="grid-card-price">$490.00 – $540.00</div>
+            <div class="grid-card-moq">Min. order: 15 pieces</div>
+            <div class="grid-card-supplier">Shenzhen Smart Hub</div>
+          </div>
+        </div>
+        <div class="grid-card" onclick="showPage('detail')">
+          <div class="grid-card-img img-headphones"><img src="assets/assets/Image/tech/image 86.png" alt="Headphones" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <button class="heart-btn">♡</button>
+          <div class="grid-card-body">
+            <div class="grid-card-stars">★★★★★</div>
+            <div class="grid-card-name">AirPods Pro 2nd Generation Wholesale</div>
+            <div class="grid-card-price">$95.00 – $115.00</div>
+            <div class="grid-card-moq">Min. order: 20 pieces</div>
+            <div class="grid-card-supplier">HK Gadget Zone</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="newsletter-strip">
+        <span>Subscribe to our newsletter to get latest offers on this category</span>
+        <button>Subscribe</button>
+      </div>
+      <div class="pagination">
+        <button class="pg-btn active">1</button><button class="pg-btn">2</button><button class="pg-btn">3</button><button class="pg-btn">4</button><button class="pg-btn">5</button><button class="pg-btn">›</button>
+      </div>
+    </div>
+  </div>
+  <footer><div style="border-top:1px solid #eee;padding:10px 12px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:10px;color:#999"><span>© 2024 Brand.com</span><div class="footer-socials"><a href="#">Facebook</a><a href="#">Twitter</a></div><span><img src="assets/icons/globe.png" alt="Globe" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> English</span></div></footer>
+</div>
+
+
+<!-- ████████████████████████████████████
+     PAGE 4: PRODUCT DETAIL
+     ████████████████████████████████████ -->
+<div id="detail" class="page">
+  <div class="breadcrumb">
+    <span class="bc" onclick="showPage('home')">Home</span> ›
+    <span class="bc" onclick="showPage('listing')">Clothing</span> ›
+    <span class="bc" onclick="showPage('listing')">Men's Shirts</span> ›
+    <span>Men's Polo T-Shirt</span>
+  </div>
+  <div class="detail-wrap">
+    <div class="detail-top">
+      <!-- Images -->
+      <div class="detail-imgs">
+        <div class="main-img-box"><img src="assets/assets/Layout/alibaba/Image/cloth/2 1.png" alt="Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div class="thumb-row">
+          <div class="thumb active"><img src="assets/assets/Layout/alibaba/Image/cloth/Bitmap (2).png" alt="Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="thumb"><img src="assets/assets/Layout/alibaba/Image/cloth/Bitmap.png" alt="T-Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="thumb"><img src="assets/assets/Layout/alibaba/Image/cloth/image 24.png" alt="Jacket" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="thumb"><img src="assets/assets/Layout/alibaba/Image/cloth/image 26.png" alt="Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="thumb"><img src="assets/assets/Layout/alibaba/Image/cloth/image 30.png" alt="T-Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="detail-info">
+        <div class="detail-tags">
+          <span class="dtag">Best Seller</span>
+          <span class="dtag blue">Verified Supplier</span>
+          <span class="dtag green">In Stock</span>
+        </div>
+        <h1>Men's Long Sleeve T-shirt 100 Cotton Men Blank<br>Logo Print Wholesale</h1>
+        <div class="detail-rating-row">
+          <span class="stars-orange">★★★★★</span>
+          <span>4.8 (1,234 reviews)</span>
+          <span>|</span>
+          <span class="in-stock">✓ In Stock</span>
+          <span>|</span>
+          <span>15,234 Orders</span>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:10px;font-size:11px;color:#888">
+          <span>$109.20</span>
+          <span style="text-decoration:line-through;color:#bbb">$120.00</span>
+          <span style="color:#e00;font-weight:600">-9%</span>
+        </div>
+
+        <div class="price-table">
+          <div class="price-table-head">
+            <div>Quantity (pieces)</div>
+            <div>Unit Price</div>
+          </div>
+          <div class="price-row"><div>1 – 9</div><div>$12.00</div></div>
+          <div class="price-row"><div>10 – 99</div><div>$10.50</div></div>
+          <div class="price-row"><div>100 – 499</div><div>$9.00</div></div>
+          <div class="price-row"><div>500+</div><div>$8.50</div></div>
+        </div>
+
+        <div class="option-row">
+          <div class="option-label">Color:</div>
+          <div class="option-btns">
+            <span class="color-swatch active" style="background:#fff;border-color:#0066cc" title="White"></span>
+            <span class="color-swatch" style="background:#222" title="Black"></span>
+            <span class="color-swatch" style="background:#0055aa" title="Navy"></span>
+            <span class="color-swatch" style="background:#888" title="Grey"></span>
+            <span class="color-swatch" style="background:#cc0000" title="Red"></span>
+            <span class="color-swatch" style="background:#006600" title="Green"></span>
+            <span class="obtn">Custom Color</span>
+          </div>
+        </div>
+        <div class="option-row">
+          <div class="option-label">Size:</div>
+          <div class="option-btns">
+            <button class="obtn">XS</button>
+            <button class="obtn">S</button>
+            <button class="obtn active">M</button>
+            <button class="obtn">L</button>
+            <button class="obtn">XL</button>
+            <button class="obtn">XXL</button>
+            <button class="obtn">XXXL</button>
+          </div>
+        </div>
+        <div class="option-row">
+          <div class="option-label">Quantity:</div>
+          <div class="qty-row">
+            <button onclick="changeQty(-1)">−</button>
+            <input type="number" id="qty" value="100" min="1">
+            <button onclick="changeQty(1)">+</button>
+            <span class="qty-note">Min. order: 1 piece</span>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-cart-main" onclick="addToCart();showPage('cart')">Add to Cart</button>
+          <button class="btn-inquiry-main">Send Inquiry</button>
+        </div>
+
+        <div class="spec-mini">
+          <table>
+            <tr><td>Material</td><td>100% Cotton, 220 GSM</td></tr>
+            <tr><td>Supply Ability</td><td>10,000 pieces/month</td></tr>
+            <tr><td>Lead Time</td><td>15–20 days (bulk)</td></tr>
+            <tr><td>Customization</td><td>Logo, Label, Color, Size, Packaging</td></tr>
+            <tr><td>Port</td><td>Shanghai / Guangzhou</td></tr>
+            <tr><td>Payment Terms</td><td>T/T, L/C, PayPal, Trade Assurance</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: Supplier Card + Tabs + Related -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">
+      <div class="supplier-card">
+        <h4>About the Supplier</h4>
+        <div class="supplier-head">
+          <div class="supplier-avatar"><img src="assets/assets/Layout/Brand/logo-colored.png" alt="Factory" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div>
+            <div class="supplier-name">Shanghai Garment Manufacturing Co., Ltd</div>
+            <div class="supplier-location"><img src="assets/assets/Layout1/Image/flags/GB@2x.png" alt="China" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> Shanghai, China · 12 YRS on Brand</div>
+          </div>
+        </div>
+        <div class="supplier-stats-row">
+          <div class="s-stat"><span>Response Rate</span><strong>98.4%</strong></div>
+          <div class="s-stat"><span>On-Time Delivery</span><strong>96.7%</strong></div>
+          <div class="s-stat"><span>Transactions</span><strong>$8.4M+</strong></div>
+        </div>
+        <div class="supplier-btns">
+          <button class="btn-chat">Chat Now</button>
+          <button class="btn-store">View Store</button>
+        </div>
+      </div>
+      <div class="supplier-card">
+        <h4>Recommended customers</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div style="width:46px;height:46px;background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-radius:4px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;font-size:20px"><img src="assets/assets/Image/tech/image 34.png" alt="Laptop" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div style="width:46px;height:46px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:4px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;font-size:20px"><img src="assets/assets/Image/tech/image 32.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div style="width:46px;height:46px;background:linear-gradient(135deg,#fce4ec,#f8bbd0);border-radius:4px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;font-size:20px"><img src="assets/assets/Image/tech/8.png" alt="Watch" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div style="width:46px;height:46px;background:linear-gradient(135deg,#fff3e0,#ffe0b2);border-radius:4px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;font-size:20px"><img src="assets/assets/Image/tech/image 29.png" alt="Headphones" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div style="width:46px;height:46px;background:linear-gradient(135deg,#e8eaf6,#c5cae9);border-radius:4px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;font-size:20px"><img src="assets/assets/Layout/alibaba/Image/cloth/image 30.png" alt="Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        </div>
+        <div style="margin-top:10px;font-size:10px;color:#888">Trusted by 8,432+ buyers worldwide from 95+ countries</div>
+        <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;font-size:9px;color:#666">
+          <span style="background:#f5f5f5;padding:2px 5px;border-radius:2px">ISO 9001</span>
+          <span style="background:#f5f5f5;padding:2px 5px;border-radius:2px">OEKO-TEX</span>
+          <span style="background:#f5f5f5;padding:2px 5px;border-radius:2px">BSCI</span>
+          <span style="background:#f5f5f5;padding:2px 5px;border-radius:2px">CE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-box">
+      <div class="tab-nav-row">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-desc')">Description</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-specs')">Specifications</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-reviews')">Reviews (1,234)</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-ship')">Shipping Info</button>
+      </div>
+      <div class="tab-content-area">
+        <div class="tab-pane active" id="tab-desc">
+          <p><strong>Product Description</strong></p>
+          <p style="margin-top:8px">Our premium Men's Long Sleeve T-Shirt is made from 100% combed cotton (220 GSM), offering superior comfort and durability. Suitable for casual wear, uniforms, sports and promotional merchandise.</p>
+          <p style="margin-top:8px"><strong>Features:</strong> Premium 220 GSM ring-spun cotton · Pre-shrunk fabric · Reinforced seams · Available in 30+ colors · Custom logo embroidery or screen printing · All international sizes (XS–XXXL) · OEKO-TEX certified · Classic and slim fit options available</p>
+          <p style="margin-top:8px">We support OEM/ODM orders of any size, from 10 pieces to 100,000+ pieces with consistent quality and on-time delivery guaranteed.</p>
+        </div>
+        <div class="tab-pane" id="tab-specs">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <tr style="background:#f5f5f5"><td style="padding:7px 10px;border:1px solid #e0e0e0;font-weight:700">Attribute</td><td style="padding:7px 10px;border:1px solid #e0e0e0;font-weight:700">Details</td></tr>
+            <tr><td style="padding:6px 10px;border:1px solid #f0f0f0;color:#888">Fabric Weight</td><td style="padding:6px 10px;border:1px solid #f0f0f0">220 GSM</td></tr>
+            <tr><td style="padding:6px 10px;border:1px solid #f0f0f0;color:#888">Composition</td><td style="padding:6px 10px;border:1px solid #f0f0f0">100% Combed Cotton</td></tr>
+            <tr><td style="padding:6px 10px;border:1px solid #f0f0f0;color:#888">Sizes</td><td style="padding:6px 10px;border:1px solid #f0f0f0">XS, S, M, L, XL, XXL, XXXL</td></tr>
+            <tr><td style="padding:6px 10px;border:1px solid #f0f0f0;color:#888">Colors Available</td><td style="padding:6px 10px;border:1px solid #f0f0f0">30+ Standard + Custom Pantone</td></tr>
+            <tr><td style="padding:6px 10px;border:1px solid #f0f0f0;color:#888">Certifications</td><td style="padding:6px 10px;border:1px solid #f0f0f0">OEKO-TEX, ISO 9001, BSCI</td></tr>
+          </table>
+        </div>
+        <div class="tab-pane" id="tab-reviews">
+          <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f0f0f0">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong style="font-size:12px">James Anderson</strong><span style="font-size:10px;color:#999">2024-01-15</span></div>
+            <div class="stars-orange" style="margin-bottom:5px">★★★★★</div>
+            <p style="font-size:11px;color:#666">Excellent quality! The stitching is perfect and the cotton is really soft. Our whole team loves them for corporate events. Will be ordering again!</p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong style="font-size:12px">Maria Santos</strong><span style="font-size:10px;color:#999">2024-01-08</span></div>
+            <div class="stars-orange" style="margin-bottom:5px">★★★★☆</div>
+            <p style="font-size:11px;color:#666">Great product. Colors match the samples exactly. Delivery was on time. Would highly recommend this supplier.</p>
+          </div>
+        </div>
+        <div class="tab-pane" id="tab-ship">
+          <p><strong>Shipping Information</strong></p>
+          <p style="margin-top:8px">• <strong>Sample orders:</strong> DHL/FedEx Express, 3–7 business days</p>
+          <p style="margin-top:5px">• <strong>Small batch (10–99 pcs):</strong> Air freight, 7–14 business days</p>
+          <p style="margin-top:5px">• <strong>Bulk orders (100+ pcs):</strong> Sea freight, 25–35 business days</p>
+          <p style="margin-top:8px">All orders covered by Trade Assurance. Full refund if products don't match description or arrive past the promised delivery date.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related products -->
+    <div class="sec-header"><span class="sec-title">Related Products</span><span class="sec-more" onclick="showPage('listing')">View all ›</span></div>
+    <div class="related-grid">
+      <div class="prod-card" onclick="showPage('detail')"><div class="prod-card-img img-shirt"><img src="assets/assets/Layout/alibaba/Image/cloth/image 30.png" alt="T-Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div><div class="prod-card-body"><div class="prod-card-name">Round Neck T-Shirt Bulk</div><div class="prod-card-price">$5.50</div><div class="prod-card-moq">Min. 200 pcs</div></div></div>
+      <div class="prod-card" onclick="showPage('detail')"><div class="prod-card-img img-jacket"><img src="assets/assets/Layout/alibaba/Image/cloth/2 1.png" alt="Jacket" style="width:100%;height:100%;object-fit:contain;display:block"></div><div class="prod-card-body"><div class="prod-card-name">Hooded Sweatshirt</div><div class="prod-card-price">$14.00</div><div class="prod-card-moq">Min. 100 pcs</div></div></div>
+      <div class="prod-card" onclick="showPage('detail')"><div class="prod-card-img img-jeans"><img src="assets/assets/Layout/alibaba/Image/cloth/Bitmap.png" alt="Jeans" style="width:100%;height:100%;object-fit:contain;display:block"></div><div class="prod-card-body"><div class="prod-card-name">Slim Fit Chino Pants</div><div class="prod-card-price">$12.00</div><div class="prod-card-moq">Min. 50 pcs</div></div></div>
+      <div class="prod-card" onclick="showPage('detail')"><div class="prod-card-img" style="background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:48px"><img src="assets/assets/Layout/alibaba/Image/cloth/image 24.png" alt="Cap" style="width:100%;height:100%;object-fit:contain;display:block"></div><div class="prod-card-body"><div class="prod-card-name">Custom Baseball Cap</div><div class="prod-card-price">$3.50</div><div class="prod-card-moq">Min. 100 pcs</div></div></div>
+      <div class="prod-card" onclick="showPage('detail')"><div class="prod-card-img img-shoes"><img src="assets/assets/Layout/alibaba/Image/cloth/Bitmap (2).png" alt="Shoes" style="width:100%;height:100%;object-fit:contain;display:block"></div><div class="prod-card-body"><div class="prod-card-name">Canvas Sneakers</div><div class="prod-card-price">$18.00</div><div class="prod-card-moq">Min. 100 pcs</div></div></div>
+    </div>
+  </div>
+
+  <footer style="margin-top:20px"><div style="border-top:1px solid #eee;padding:10px 12px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:10px;color:#999"><span>© 2024 Brand.com</span><div class="footer-socials"><a href="#">Facebook</a><a href="#">Twitter</a></div><span><img src="assets/icons/globe.png" alt="Globe" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> English | <img src="assets/icons/flag-us.png" alt="USA" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> USD</span></div></footer>
+</div>
+
+
+<!-- ████████████████████████████████████
+     PAGE 5: CART
+     ████████████████████████████████████ -->
+<div id="cart" class="page">
+  <div class="breadcrumb">
+    <span class="bc" onclick="showPage('home')">Home</span> › My Cart (3)
+  </div>
+  <div class="cart-wrap-layout">
+    <!-- Cart Items -->
+    <div>
+      <div class="cart-table-header">
+        <span><input type="checkbox" checked style="accent-color:#0066cc"></span>
+        <span>Product</span>
+        <span>Description</span>
+        <span style="text-align:right">Unit Price</span>
+        <span style="text-align:center">Quantity</span>
+        <span style="text-align:right">Total Price</span>
+        <span></span>
+      </div>
+
+      <!-- Cart Item 1 -->
+      <div class="cart-item" id="ci1">
+        <input type="checkbox" checked style="accent-color:#0066cc">
+        <div class="cart-item-thumb img-shirt"><img src="assets/assets/Layout/alibaba/Image/cloth/image 30.png" alt="Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div>
+          <div class="cart-item-name">Men's Long Sleeve Polo Shirt – White – Size M</div>
+          <div class="cart-item-sku">SKU: PLO-WHT-M | Shanghai Garment Co.</div>
+        </div>
+        <div class="cart-item-unit">$10.50</div>
+        <div class="cart-qty-ctrl">
+          <button onclick="updateQty('ci1',-1)">−</button>
+          <input type="number" id="ci1-qty" value="100" min="1" onchange="updateTotal('ci1', 10.50)">
+          <button onclick="updateQty('ci1',1)">+</button>
+        </div>
+        <div class="cart-item-total" id="ci1-total">$1,050.00</div>
+        <button class="cart-item-del" onclick="removeItem('ci1')">×</button>
+      </div>
+
+      <!-- Cart Item 2 -->
+      <div class="cart-item" id="ci2">
+        <input type="checkbox" checked style="accent-color:#0066cc">
+        <div class="cart-item-thumb img-phone1"><img src="assets/assets/Image/tech/image 32.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div>
+          <div class="cart-item-name">Apple iPhone 14 Pro – 256GB – Space Black</div>
+          <div class="cart-item-sku">SKU: APL-IP14P-256-BLK | Shenzhen Tech Co.</div>
+        </div>
+        <div class="cart-item-unit">$955.00</div>
+        <div class="cart-qty-ctrl">
+          <button onclick="updateQty('ci2',-1)">−</button>
+          <input type="number" id="ci2-qty" value="5" min="1" onchange="updateTotal('ci2', 955)">
+          <button onclick="updateQty('ci2',1)">+</button>
+        </div>
+        <div class="cart-item-total" id="ci2-total">$4,775.00</div>
+        <button class="cart-item-del" onclick="removeItem('ci2')">×</button>
+      </div>
+
+      <!-- Cart Item 3 -->
+      <div class="cart-item" id="ci3">
+        <input type="checkbox" style="accent-color:#0066cc">
+        <div class="cart-item-thumb img-headphones"><img src="assets/assets/Image/tech/image 29.png" alt="Headphones" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <div>
+          <div class="cart-item-name">Wireless Noise Cancelling Headphones – Black</div>
+          <div class="cart-item-sku">SKU: WNC-BLK-PRO | Shenzhen Audio Tech</div>
+        </div>
+        <div class="cart-item-unit">$32.00</div>
+        <div class="cart-qty-ctrl">
+          <button onclick="updateQty('ci3',-1)">−</button>
+          <input type="number" id="ci3-qty" value="50" min="1" onchange="updateTotal('ci3', 32)">
+          <button onclick="updateQty('ci3',1)">+</button>
+        </div>
+        <div class="cart-item-total" id="ci3-total">$1,600.00</div>
+        <button class="cart-item-del" onclick="removeItem('ci3')">×</button>
+      </div>
+
+      <div class="newsletter-strip">
+        <span>Subscribe to our newsletter to receive exclusive discounts and bulk offers!</span>
+        <button>Subscribe Now</button>
+      </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <h3>My cart (3)</h3>
+      <div class="sum-row"><span>Item 1 (100 pcs)</span><span class="amount">$1,050.00</span></div>
+      <div class="sum-row"><span>Item 2 (5 pcs)</span><span class="amount">$4,775.00</span></div>
+      <div class="sum-row"><span>Item 3 (50 pcs)</span><span class="amount">$1,600.00</span></div>
+      <div class="sum-row"><span>Shipping</span><span style="color:#2e7d32">To be calculated</span></div>
+      <div class="sum-row"><span>Discount</span><span>–$0.00</span></div>
+      <div class="sum-row total"><span>Total</span><span class="amount">$207.50</span></div>
+
+      <div class="promo-row">
+        <input type="text" placeholder="Promo / Coupon code">
+        <button>Apply</button>
+      </div>
+
+      <button class="btn-checkout">Proceed to Checkout</button>
+      <button class="btn-continue" onclick="showPage('listing')">← Continue Shopping</button>
+
+      <div class="promo-banner-cart">
+        <div>
+          <p>Buyer discount on more than 100 USD</p>
+          <span>Enjoy 5% off on your next order</span>
+        </div>
+        <button>Claim</button>
+      </div>
+
+      <!-- Good for near -->
+      <div class="good-near">
+        <h5>Good for near</h5>
+        <div class="good-item">
+          <div class="good-img img-laptop"><img src="assets/assets/Image/tech/image 34.png" alt="Laptop" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="good-info">
+            <div class="good-name">14" Business Laptop Intel i7 16GB RAM</div>
+            <div class="good-price">$380.00</div>
+          </div>
+          <button class="good-add">+</button>
+        </div>
+        <div class="good-item">
+          <div class="good-img img-phone2"><img src="assets/assets/Image/tech/image 32.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="good-info">
+            <div class="good-name">Samsung Galaxy S23 Ultra 512GB Black</div>
+            <div class="good-price">$750.00</div>
+          </div>
+          <button class="good-add">+</button>
+        </div>
+        <div class="good-item">
+          <div class="good-img img-watch"><img src="assets/assets/Image/tech/8.png" alt="Watch" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="good-info">
+            <div class="good-name">Apple Watch Series 8 GPS 45mm</div>
+            <div class="good-price">$280.00</div>
+          </div>
+          <button class="good-add">+</button>
+        </div>
+        <div class="good-item">
+          <div class="good-img img-shirt"><img src="assets/assets/Layout/alibaba/Image/cloth/image 30.png" alt="Shirt" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+          <div class="good-info">
+            <div class="good-name">Men's Polo Shirt Bulk – Navy Blue</div>
+            <div class="good-price">$8.50</div>
+          </div>
+          <button class="good-add">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="margin-top:20px">
+    <div class="footer-main">
+      <div class="footer-brand"><div class="footer-logo">Brand</div><p>Connecting global buyers and suppliers since 2008.</p><div class="app-btns"><div class="app-btn"><img src="assets/assets/Layout/Misc/market-button.png" alt="Apple" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> App Store</div><div class="app-btn">▶ Google Play</div></div></div>
+      <div class="footer-col"><h5>About</h5><ul><li><a href="#">About Brand</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div class="footer-col"><h5>For Buyers</h5><ul><li><a href="#">How to Buy</a></li><li><a href="#">Trade Assurance</a></li></ul></div>
+      <div class="footer-col"><h5>For Suppliers</h5><ul><li><a href="#">Start Selling</a></li><li><a href="#">Seller Center</a></li></ul></div>
+      <div class="footer-col"><h5>Help</h5><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    </div>
+    <div style="border-top:1px solid #eee;padding:10px 12px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:10px;color:#999">
+      <span>© 2024 Brand.com. All rights reserved.</span>
+      <div class="footer-socials"><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+      <span><img src="assets/assets/Layout1/Image/flags/AE@2x.png" alt="Globe" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> English | <img src="assets/assets/Layout1/Image/flags/GB@2x.png" alt="USA" style="width:1em;height:1em;vertical-align:middle;object-fit:contain"> USD</span>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ████████████████████████████████████
+     JAVASCRIPT
+     ████████████████████████████████████ -->
+<script>
+// ─── PAGE NAVIGATION ───
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  // Update active nav link
+  document.querySelectorAll('.nlink').forEach(n => n.classList.remove('active'));
+  const map = { home: 0, listing: 1, grid: 1, detail: 1, cart: -1 };
+  const links = document.querySelectorAll('.nlink');
+  if (map[id] >= 0) links[map[id]].classList.add('active');
+}
+
+// ─── QUANTITY CONTROLS (Detail page) ───
+function changeQty(delta) {
+  const input = document.getElementById('qty');
+  if (!input) return;
+  const val = parseInt(input.value) || 1;
+  input.value = Math.max(1, val + delta);
+}
+
+// ─── CART QTY ───
+const unitPrices = { ci1: 10.50, ci2: 955.00, ci3: 32.00 };
+
+function updateQty(id, delta) {
+  const input = document.getElementById(id + '-qty');
+  if (!input) return;
+  const val = parseInt(input.value) || 1;
+  input.value = Math.max(1, val + delta);
+  updateTotal(id, unitPrices[id]);
+}
+
+function updateTotal(id, unit) {
+  const input = document.getElementById(id + '-qty');
+  const totalEl = document.getElementById(id + '-total');
+  if (!input || !totalEl) return;
+  const qty = parseInt(input.value) || 1;
+  const total = (qty * unit).toFixed(2);
+  totalEl.textContent = '$' + parseFloat(total).toLocaleString('en-US', {minimumFractionDigits:2});
+}
+
+// ─── REMOVE CART ITEM ───
+function removeItem(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.transition = 'opacity 0.3s, height 0.3s';
+  el.style.opacity = '0';
+  el.style.overflow = 'hidden';
+  setTimeout(() => { el.style.height = '0'; el.style.padding = '0'; el.style.margin = '0'; el.style.border = 'none'; }, 300);
+}
+
+// ─── ADD TO CART ───
+function addToCart() {
+  const count = document.getElementById('cart-count');
+  if (count) count.textContent = parseInt(count.textContent) + 1;
+  // Flash feedback on current button
+  const btn = event && event.target;
+  if (btn && btn.tagName === 'BUTTON') {
+    const orig = btn.textContent;
+    const origBg = btn.style.background;
+    btn.textContent = '✓ Added!';
+    btn.style.background = '#2e7d32';
+    setTimeout(() => { btn.textContent = orig; btn.style.background = origBg; }, 1200);
+  }
+}
+
+// ─── TAB SWITCHING ───
+function switchTab(btn, paneId) {
+  const box = btn.closest('.tabs-box');
+  box.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  box.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const pane = document.getElementById(paneId);
+  if (pane) pane.classList.add('active');
+}
+
+// ─── OPTION BUTTONS ───
+document.querySelectorAll('.option-btns').forEach(group => {
+  group.querySelectorAll('.obtn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      group.querySelectorAll('.obtn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+});
+
+// ─── COLOR SWATCHES ───
+document.querySelectorAll('.color-swatch').forEach(sw => {
+  sw.addEventListener('click', function () {
+    this.closest('.option-btns').querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ─── HEART WISHLIST ───
+document.querySelectorAll('.heart-btn').forEach(btn => {
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    this.textContent = this.textContent === '♡' ? '♥' : '♡';
+    this.style.color = this.textContent === '♥' ? '#e00' : '';
+  });
+});
+
+// ─── THUMBNAILS ───
+document.querySelectorAll('.thumb').forEach(thumb => {
+  thumb.addEventListener('click', function () {
+    this.closest('.thumb-row').querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ─── SIDEBAR CAT ITEMS ───
+document.querySelectorAll('.cat-sidebar-item').forEach(item => {
+  item.addEventListener('click', function() { showPage('listing'); });
+});
+
+// ─── PAGINATION ───
+document.querySelectorAll('.pg-btn').forEach(btn => {
+  btn.addEventListener('click', function () {
+    const pg = this.closest('.pagination');
+    pg.querySelectorAll('.pg-btn').forEach(b => b.classList.remove('active'));
+    if (this.textContent !== '›') this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
